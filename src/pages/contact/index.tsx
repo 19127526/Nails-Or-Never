@@ -208,7 +208,7 @@ const ContactPage = (props: any) => {
                                             viewport={{ once: true, margin: "-50px" }}
                                             transition={{ duration: 0.6 }}
                                         >
-                                    <div className="heading-flex mb-4">
+                                    <div className="heading-stack mb-4">
                                                 <motion.h1
                                                     initial={{ opacity: 0, y: 20 }}
                                                     whileInView={{ opacity: 1, y: 0 }}
@@ -217,7 +217,7 @@ const ContactPage = (props: any) => {
                                                     className="title text-uppercase"
                                                     style={{
                                                         fontFamily: "'Mollie Glaston', sans-serif",
-                                                        fontSize: 'clamp(2rem, 4.5vw, 3.5rem)',
+                                                        fontSize: 'clamp(1.75rem, 3vw, 2.6rem)',
                                                         fontWeight: 400,
                                                         color: '#1a1a1a',
                                                         marginBottom: '10px',
@@ -235,9 +235,9 @@ const ContactPage = (props: any) => {
                                                     className="sub-title"
                                                     style={{
                                                         fontFamily: "'Caramello', sans-serif",
-                                                        fontSize: 'clamp(2.5rem, 6vw, 4.5rem)',
+                                                        fontSize: 'clamp(2.2rem, 3.6vw, 3rem)',
                                                         fontWeight: 400,
-                                                        color: '#7fa681',
+                                                        color: 'var(--brand, #7fa681)',
                                                         lineHeight: 1.1
                                                     }}
                                                 >
@@ -260,7 +260,7 @@ const ContactPage = (props: any) => {
                                                             boxShadow: '0 4px 15px rgba(0, 0, 0, 0.08)',
                                                             transition: 'all 0.3s ease',
                                                             height: '100%',
-                                                            border: '1px solid rgba(127, 166, 129, 0.1)'
+                                                            border: '1px solid rgba(var(--brand-rgb, 127, 166, 129), 0.1)'
                                                         }}
                                                     >
                                                         <motion.h4
@@ -286,7 +286,7 @@ const ContactPage = (props: any) => {
                                                                 display: 'block'
                                                             }}
                                                             onMouseEnter={(e) => {
-                                                                if (e.currentTarget) e.currentTarget.style.color = '#7fa681';
+                                                                if (e.currentTarget) e.currentTarget.style.color = 'var(--brand, #7fa681)';
                                                             }}
                                                             onMouseLeave={(e) => {
                                                                 if (e.currentTarget) e.currentTarget.style.color = '#666';
@@ -301,7 +301,7 @@ const ContactPage = (props: any) => {
                                                                 alignItems: 'flex-start',
                                                                 gap: '10px'
                                                             }}>
-                                                                <LocationOnIcon sx={{ fontSize: 22, color: '#7fa681', flexShrink: 0, marginTop: '2px' }} />
+                                                                <LocationOnIcon sx={{ fontSize: 22, color: 'var(--brand, #7fa681)', flexShrink: 0, marginTop: '2px' }} />
                                                                 <span>{aboutUs?.address}</span>
                                                     </p>
                                                 </a>
@@ -322,7 +322,7 @@ const ContactPage = (props: any) => {
                                                             boxShadow: '0 4px 15px rgba(0, 0, 0, 0.08)',
                                                             transition: 'all 0.3s ease',
                                                             height: '100%',
-                                                            border: '1px solid rgba(127, 166, 129, 0.1)'
+                                                            border: '1px solid rgba(var(--brand-rgb, 127, 166, 129), 0.1)'
                                                         }}
                                                     >
                                                         <motion.h4
@@ -347,7 +347,7 @@ const ContactPage = (props: any) => {
                                                                 display: 'block'
                                                             }}
                                                             onMouseEnter={(e) => {
-                                                                if (e.currentTarget) e.currentTarget.style.color = '#7fa681';
+                                                                if (e.currentTarget) e.currentTarget.style.color = 'var(--brand, #7fa681)';
                                                             }}
                                                             onMouseLeave={(e) => {
                                                                 if (e.currentTarget) e.currentTarget.style.color = '#666';
@@ -355,15 +355,16 @@ const ContactPage = (props: any) => {
                                                         >
                                                             <p style={{
                                                                 margin: 0,
-                                                                fontSize: 'clamp(0.95rem, 1.5vw, 1.05rem)',
+                                                                fontSize: 'clamp(0.88rem, 1.1vw, 1rem)',
                                                                 lineHeight: 1.6,
                                                                 fontFamily: "'Jost', sans-serif",
                                                                 display: 'flex',
                                                                 alignItems: 'center',
                                                                 gap: '10px',
-                                                                wordBreak: 'break-word'
+                                                                minWidth: 0,
+                                                                overflowWrap: 'anywhere'
                                                             }}>
-                                                                <EmailIcon sx={{ fontSize: 22, color: '#7fa681', flexShrink: 0 }} />
+                                                                <EmailIcon sx={{ fontSize: 22, color: 'var(--brand, #7fa681)', flexShrink: 0 }} />
                                                                 <span>{aboutUs?.email}</span>
                                                     </p>
                                                 </a>
@@ -384,7 +385,7 @@ const ContactPage = (props: any) => {
                                                             boxShadow: '0 4px 15px rgba(0, 0, 0, 0.08)',
                                                             transition: 'all 0.3s ease',
                                                             height: '100%',
-                                                            border: '1px solid rgba(127, 166, 129, 0.1)'
+                                                            border: '1px solid rgba(var(--brand-rgb, 127, 166, 129), 0.1)'
                                                         }}
                                                     >
                                                         <motion.h4
@@ -409,7 +410,7 @@ const ContactPage = (props: any) => {
                                                                 display: 'block'
                                                             }}
                                                             onMouseEnter={(e) => {
-                                                                if (e.currentTarget) e.currentTarget.style.color = '#7fa681';
+                                                                if (e.currentTarget) e.currentTarget.style.color = 'var(--brand, #7fa681)';
                                                             }}
                                                             onMouseLeave={(e) => {
                                                                 if (e.currentTarget) e.currentTarget.style.color = '#666';
@@ -424,7 +425,7 @@ const ContactPage = (props: any) => {
                                                                 alignItems: 'center',
                                                                 gap: '10px'
                                                             }}>
-                                                                <LocalPhoneIcon sx={{ fontSize: 22, color: '#7fa681', flexShrink: 0 }} />
+                                                                <LocalPhoneIcon sx={{ fontSize: 22, color: 'var(--brand, #7fa681)', flexShrink: 0 }} />
                                                                 <span>{aboutUs?.tel}</span>
                                                     </p>
                                                 </a>
@@ -445,7 +446,7 @@ const ContactPage = (props: any) => {
                                                             boxShadow: '0 4px 15px rgba(0, 0, 0, 0.08)',
                                                             transition: 'all 0.3s ease',
                                                             height: '100%',
-                                                            border: '1px solid rgba(127, 166, 129, 0.1)'
+                                                            border: '1px solid rgba(var(--brand-rgb, 127, 166, 129), 0.1)'
                                                         }}
                                                     >
                                                         <motion.h4
@@ -482,7 +483,7 @@ const ContactPage = (props: any) => {
                                                                         width: '40px',
                                                                         height: '40px',
                                                                         borderRadius: '50%',
-                                                                        backgroundColor: '#7fa681',
+                                                                        backgroundColor: 'var(--brand, #7fa681)',
                                                                         color: '#fff',
                                                                         textDecoration: 'none',
                                                                         transition: 'all 0.3s ease'
@@ -505,7 +506,7 @@ const ContactPage = (props: any) => {
                                                                         width: '40px',
                                                                         height: '40px',
                                                                         borderRadius: '50%',
-                                                                        backgroundColor: '#7fa681',
+                                                                        backgroundColor: 'var(--brand, #7fa681)',
                                                                         color: '#fff',
                                                                         textDecoration: 'none',
                                                                         transition: 'all 0.3s ease'
@@ -546,7 +547,7 @@ const ContactPage = (props: any) => {
                                                     className="title mb-2"
                                                     style={{
                                                         fontFamily: "'Mollie Glaston', sans-serif",
-                                                        fontSize: 'clamp(2rem, 4.5vw, 3.5rem)',
+                                                        fontSize: 'clamp(1.75rem, 3vw, 2.6rem)',
                                                         fontWeight: 400,
                                                         color: '#1a1a1a',
                                                         lineHeight: 1.2,
@@ -621,7 +622,7 @@ const ContactPage = (props: any) => {
                                                                     e.target.style.border = 'none';
                                                                     e.target.style.borderWidth = '0';
                                                                     e.target.style.outline = 'none';
-                                                                    e.target.style.boxShadow = '0 0 0 3px rgba(127, 166, 129, 0.2), 0 4px 12px rgba(0, 0, 0, 0.15)';
+                                                                    e.target.style.boxShadow = '0 0 0 3px rgba(var(--brand-rgb, 127, 166, 129), 0.2), 0 4px 12px rgba(0, 0, 0, 0.15)';
                                                                 }}
                                                                 onBlur={(e) => {
                                                                     e.target.style.backgroundColor = '#ffffff';
@@ -687,7 +688,7 @@ const ContactPage = (props: any) => {
                                                                     e.target.style.border = 'none';
                                                                     e.target.style.borderWidth = '0';
                                                                     e.target.style.outline = 'none';
-                                                                    e.target.style.boxShadow = '0 0 0 3px rgba(127, 166, 129, 0.2), 0 4px 12px rgba(0, 0, 0, 0.15)';
+                                                                    e.target.style.boxShadow = '0 0 0 3px rgba(var(--brand-rgb, 127, 166, 129), 0.2), 0 4px 12px rgba(0, 0, 0, 0.15)';
                                                                 }}
                                                                 onBlur={(e) => {
                                                                     e.target.style.backgroundColor = '#ffffff';
@@ -755,7 +756,7 @@ const ContactPage = (props: any) => {
                                                                     e.target.style.border = 'none';
                                                                     e.target.style.borderWidth = '0';
                                                                     e.target.style.outline = 'none';
-                                                                    e.target.style.boxShadow = '0 0 0 3px rgba(127, 166, 129, 0.2), 0 4px 12px rgba(0, 0, 0, 0.15)';
+                                                                    e.target.style.boxShadow = '0 0 0 3px rgba(var(--brand-rgb, 127, 166, 129), 0.2), 0 4px 12px rgba(0, 0, 0, 0.15)';
                                                                 }}
                                                                 onBlur={(e) => {
                                                                     e.target.style.backgroundColor = '#ffffff';
@@ -841,7 +842,7 @@ const ContactPage = (props: any) => {
                                                                     e.target.style.border = 'none';
                                                                     e.target.style.borderWidth = '0';
                                                                     e.target.style.outline = 'none';
-                                                                    e.target.style.boxShadow = '0 0 0 3px rgba(127, 166, 129, 0.2), 0 4px 12px rgba(0, 0, 0, 0.15)';
+                                                                    e.target.style.boxShadow = '0 0 0 3px rgba(var(--brand-rgb, 127, 166, 129), 0.2), 0 4px 12px rgba(0, 0, 0, 0.15)';
                                                                 }}
                                                                 onBlur={(e) => {
                                                                     e.target.style.backgroundColor = '#ffffff';
@@ -866,11 +867,11 @@ const ContactPage = (props: any) => {
                                                     <motion.button
                                                         type="submit"
                                                         value="Submit"
-                                                        whileHover={{ scale: 1.05, boxShadow: '0 8px 25px rgba(127, 166, 129, 0.4)' }}
+                                                        whileHover={{ scale: 1.05, boxShadow: '0 8px 25px rgba(var(--brand-rgb, 127, 166, 129), 0.4)' }}
                                                         whileTap={{ scale: 0.95 }}
                                                         className="button button-lg"
                                                         style={{
-                                                            backgroundColor: '#7fa681',
+                                                            backgroundColor: 'var(--brand, #7fa681)',
                                                             color: '#fff',
                                                             border: 'none',
                                                             padding: '16px 40px',

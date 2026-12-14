@@ -127,7 +127,7 @@ const ServicesPage = (props: any) => {
                                             fontFamily: "'Jost', sans-serif",
                                             fontSize: 'clamp(1.3rem, 2vw, 1.6rem)',
                                             fontWeight: 500,
-                                            color: '#7fa681',
+                                            color: 'var(--brand, #7fa681)',
                                             marginBottom: '20px',
                                             lineHeight: 1.4,
                                             textAlign: 'center'
@@ -214,14 +214,14 @@ const ServicesPage = (props: any) => {
                                                         '& .MuiPaginationItem-root': {
                                                             color: '#1a1a1a',
                                                             '&.Mui-selected': {
-                                                                backgroundColor: '#7fa681',
+                                                                backgroundColor: 'var(--brand, #7fa681)',
                                                                 color: '#fff',
                                                                 '&:hover': {
                                                                     backgroundColor: '#6a926c',
                                                                 },
                                                             },
                                                             '&:hover': {
-                                                                backgroundColor: 'rgba(127, 166, 129, 0.1)',
+                                                                backgroundColor: 'rgba(var(--brand-rgb, 127, 166, 129), 0.1)',
                                                             },
                                                         },
                                                     }}
@@ -254,7 +254,7 @@ const ServicesPage = (props: any) => {
                                     <SpaIcon
                                         sx={{
                                             fontSize: 90,
-                                            color: '#7fa681',
+                                            color: 'var(--brand, #7fa681)',
                                             marginBottom: '25px'
                                         }}
                                     />

@@ -1,0 +1,427 @@
+/* ==========================================================================
+   Christmas theme — an elegant overlay on top of the default design.
+   Everything is scoped under .theme-christmas (set by MainLayout when
+   ACTIVE_SEASON = 'christmas'), so switching the season off restores
+   the regular look with no other changes.
+   ========================================================================== */
+
+.theme-christmas {
+    --xmas-red: #9c1f33;
+    --xmas-red-dark: #7a1626;
+    --xmas-green: #1e4636;
+    --xmas-green-dark: #15342a;
+    --xmas-gold: #c9a65d;
+    --xmas-gold-light: #e6cf9a;
+    --xmas-cream: #fbf7ef;
+
+    /* One accent colour for every button / icon / highlight that normally
+       uses the sage brand green (see var(--brand, #7fa681) in the code). */
+    --brand: #9c1f33;
+    --brand-dark: #7a1626;
+    --brand-rgb: 156, 31, 51;
+}
+
+/* --- Snowfall ----------------------------------------------------------- */
+.xmas-snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 998;
+}
+
+.xmas-snow span {
+    position: absolute;
+    top: -12px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 3px rgba(120, 140, 160, 0.55);
+    animation-name: xmas-snowfall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform;
+}
+
+@keyframes xmas-snowfall {
+    0%   { transform: translate3d(0, -12px, 0); }
+    50%  { transform: translate3d(var(--drift, 0px), 50vh, 0); }
+    100% { transform: translate3d(0, 105vh, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .xmas-snow { display: none; }
+}
+
+/* --- Header ------------------------------------------------------------- */
+.theme-christmas #header.sticky .header-main::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: linear-gradient(90deg,
+        var(--xmas-red) 0%, var(--xmas-red) 30%,
+        var(--xmas-gold) 30%, var(--xmas-gold) 35%,
+        var(--xmas-green) 35%, var(--xmas-green) 65%,
+        var(--xmas-gold) 65%, var(--xmas-gold) 70%,
+        var(--xmas-red) 70%, var(--xmas-red) 100%);
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+.theme-christmas .button {
+    background-color: var(--xmas-red);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(122, 22, 38, 0.25);
+}
+
+.theme-christmas .button:hover {
+    background-color: var(--xmas-red-dark);
+    color: #fff;
+    box-shadow: 0 0 0 2px var(--xmas-gold-light), 0 4px 10px rgba(122, 22, 38, 0.3);
+}
+
+.theme-christmas #header .header-main .navbar .button-group .icon-button span.sticky,
+.theme-christmas #header .button svg {
+    color: #fff;
+}
+
+.theme-christmas .navbar-toggler.collapsed .toggler-icon,
+.theme-christmas .toggler-icon {
+    background-color: var(--xmas-green);
+}
+
+.theme-christmas #navbarsMenu .nav-link:not(.active):hover {
+    color: var(--xmas-red);
+}
+
+/* --- Hero banner -------------------------------------------------------- */
+.theme-christmas .banner-content {
+    position: relative;
+}
+
+/* faint snowflake pattern behind the hero */
+.theme-christmas .banner-content::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23c9a65d' stroke-width='1' stroke-linecap='round' opacity='0.22'%3E%3Cg transform='translate(30 30)'%3E%3Cpath d='M0-9V9M-7.8-4.5L7.8 4.5M-7.8 4.5L7.8-4.5'/%3E%3C/g%3E%3Cg transform='translate(90 85) scale(.6)'%3E%3Cpath d='M0-9V9M-7.8-4.5L7.8 4.5M-7.8 4.5L7.8-4.5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-size: 120px 120px;
+    -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.9), rgba(0,0,0,.15) 55%, rgba(0,0,0,.6));
+    mask-image: linear-gradient(90deg, rgba(0,0,0,.9), rgba(0,0,0,.15) 55%, rgba(0,0,0,.6));
+}
+
+.theme-christmas .banner-content > .container-lg {
+    position: relative;
+    z-index: 1;
+}
+
+.theme-christmas .banner-eyebrow {
+    color: var(--xmas-red) !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.theme-christmas .banner-eyebrow::before {
+    content: "\2744";
+    font-size: 0.95em;
+    color: var(--xmas-gold);
+    letter-spacing: 0;
+}
+
+.theme-christmas .banner-content .banner-link {
+    color: var(--xmas-red);
+}
+
+.theme-christmas .banner-content .banner-link:hover {
+    color: var(--xmas-red-dark);
+}
+
+/* gold double-line arch */
+.theme-christmas .banner-content .banner-img-border {
+    border: 1px solid var(--xmas-gold);
+    box-shadow: inset 0 0 0 5px #fff, inset 0 0 0 6px rgba(201, 166, 93, 0.55);
+}
+
+/* holly sprig on the arch */
+.theme-christmas .banner-content .banner-img-border::after {
+    content: "";
+    position: absolute;
+    top: 4%;
+    right: 4%;
+    width: clamp(70px, 9vw, 110px);
+    height: clamp(70px, 9vw, 110px);
+    z-index: 2;
+    pointer-events: none;
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.18));
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M48 52c-6-10-18-14-30-10 3 3 2 7-1 9 4 1 6 5 4 8 4-1 8 1 9 5 2-3 7-4 10-1 0-5 4-8 8-11z' fill='%231e4636'/%3E%3Cpath d='M48 52c-6-10-18-14-30-10' stroke='%23153328' stroke-width='1.2' fill='none'/%3E%3Cpath d='M52 50c4-11 15-17 27-15-2 3 0 7 3 8-4 2-5 6-3 9-4 0-7 3-8 7-2-3-7-3-10 0-1-5-5-7-9-9z' fill='%232b5e48'/%3E%3Cpath d='M52 50c4-11 15-17 27-15' stroke='%231e4636' stroke-width='1.2' fill='none'/%3E%3Ccircle cx='47' cy='58' r='6' fill='%239c1f33'/%3E%3Ccircle cx='56' cy='60' r='5.5' fill='%23b42a40'/%3E%3Ccircle cx='51' cy='51' r='5' fill='%23c23347'/%3E%3Ccircle cx='45' cy='56' r='1.6' fill='%23fff' opacity='.7'/%3E%3Ccircle cx='54' cy='58' r='1.4' fill='%23fff' opacity='.7'/%3E%3Ccircle cx='49.5' cy='49.5' r='1.3' fill='%23fff' opacity='.7'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* --- Sections ----------------------------------------------------------- */
+.theme-christmas .sub-title {
+    color: var(--xmas-red) !important;
+}
+
+.theme-christmas .section-about .sub-title::after {
+    content: "";
+    display: block;
+    width: 90px;
+    height: 10px;
+    margin-top: 10px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 10'%3E%3Cpath d='M0 5h36M54 5h36' stroke='%23c9a65d' stroke-width='1'/%3E%3Cpath d='M45 0l3 5-3 5-3-5z' fill='%23c9a65d'/%3E%3C/svg%3E") left center / contain no-repeat;
+}
+
+.theme-christmas .service-item .service-img-wrap {
+    transition: box-shadow 0.3s ease;
+}
+
+.theme-christmas .service-item:hover .service-img-wrap {
+    box-shadow: 0 0 0 2px var(--xmas-gold), 0 10px 24px rgba(30, 70, 54, 0.18);
+}
+
+.theme-christmas .service-item:hover .service-title {
+    color: var(--xmas-red) !important;
+}
+
+.theme-christmas .section-faq {
+    background-color: var(--xmas-cream) !important;
+}
+
+/* inner page title banner */
+.theme-christmas .page-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--xmas-gold), transparent);
+}
+
+/* --- Footer ------------------------------------------------------------- */
+.theme-christmas #footer {
+    background-color: var(--xmas-green) !important;
+    background-image:
+        radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.06) 0 2px, transparent 3px),
+        radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.05) 0 1.5px, transparent 2.5px),
+        radial-gradient(circle at 40% 85%, rgba(255, 255, 255, 0.05) 0 1.5px, transparent 2.5px),
+        linear-gradient(180deg, var(--xmas-green) 0%, var(--xmas-green-dark) 100%) !important;
+    background-size: 90px 90px, 130px 130px, 70px 70px, 100% 100% !important;
+    color: #f3eee2;
+}
+
+.theme-christmas #footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--xmas-red), var(--xmas-gold) 50%, var(--xmas-red));
+}
+
+/* brand wordmark + holly */
+.theme-christmas #footer .footer-brand {
+    position: relative;
+    color: #fff;
+    padding-right: 46px;
+}
+
+.theme-christmas #footer .footer-brand::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: -6px;
+    width: 40px;
+    height: 40px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M48 52c-6-10-18-14-30-10 3 3 2 7-1 9 4 1 6 5 4 8 4-1 8 1 9 5 2-3 7-4 10-1 0-5 4-8 8-11z' fill='%234f8a6c'/%3E%3Cpath d='M52 50c4-11 15-17 27-15-2 3 0 7 3 8-4 2-5 6-3 9-4 0-7 3-8 7-2-3-7-3-10 0-1-5-5-7-9-9z' fill='%2363a07f'/%3E%3Ccircle cx='47' cy='58' r='6' fill='%23c23347'/%3E%3Ccircle cx='56' cy='60' r='5.5' fill='%23d6455a'/%3E%3Ccircle cx='51' cy='51' r='5' fill='%23e05a6d'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.theme-christmas #footer .footer-tagline,
+.theme-christmas #footer .footer-links a,
+.theme-christmas #footer .footer-contact a,
+.theme-christmas #footer .footer-hours__time {
+    color: rgba(243, 238, 226, 0.88);
+}
+
+.theme-christmas #footer .footer-links a:hover,
+.theme-christmas #footer .footer-contact a:hover {
+    color: var(--xmas-gold-light);
+}
+
+.theme-christmas #footer .footer-col-title {
+    color: var(--xmas-gold-light);
+}
+
+.theme-christmas #footer .footer-col-title::after {
+    background-color: var(--xmas-red);
+    box-shadow: 40px 0 0 -0.5px var(--xmas-gold);
+    width: 32px;
+}
+
+.theme-christmas #footer .footer-hours__day,
+.theme-christmas #footer .footer-contact__icon {
+    color: var(--xmas-gold);
+}
+
+.theme-christmas #footer .footer-hours li {
+    border-bottom-color: rgba(201, 166, 93, 0.25);
+}
+
+.theme-christmas #footer .footer-cta {
+    background-color: var(--xmas-red);
+    box-shadow: 0 0 0 1px rgba(230, 207, 154, 0.55), 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+.theme-christmas #footer .list-social li {
+    border-color: rgba(230, 207, 154, 0.6);
+}
+
+.theme-christmas #footer .list-social li a {
+    color: var(--xmas-gold-light);
+}
+
+.theme-christmas #footer .list-social li:hover {
+    background-color: var(--xmas-red);
+    border-color: var(--xmas-red);
+}
+
+.theme-christmas #footer .list-social li:hover a {
+    color: #fff;
+}
+
+.theme-christmas #footer .footer-map {
+    border: 1px solid rgba(201, 166, 93, 0.45);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.theme-christmas #footer .footer-absolute {
+    background-color: var(--xmas-green-dark);
+    border-top: 1px solid rgba(201, 166, 93, 0.3);
+}
+
+.theme-christmas #footer .footer-bottom,
+.theme-christmas #footer .footer-bottom a {
+    color: rgba(243, 238, 226, 0.75);
+}
+
+.theme-christmas #footer .footer-bottom strong {
+    color: var(--xmas-gold-light);
+}
+
+/* --- Floating buttons --------------------------------------------------- */
+.theme-christmas .phone-group.phone-green .phone-ph-circle {
+    border-color: var(--xmas-red);
+}
+
+.theme-christmas .phone-group.phone-green .phone-ph-circle-fill {
+    background-color: var(--xmas-red);
+}
+
+.theme-christmas .phone-group.phone-green .phone-ph-img-circle {
+    background-color: var(--xmas-red);
+}
+
+
+.theme-christmas .phone-group.phone-green .phone-ph-circle-fill {
+    opacity: 0.35 !important;
+}
+
+/* --- Navigation: active page marker ------------------------------------- */
+/* Replaces the sage brush stroke with a gold rule + holly ornament. */
+.theme-christmas #navbarsMenu .nav-link {
+    color: var(--xmas-green);
+}
+
+.theme-christmas #navbarsMenu .nav-link.active {
+    background-image: none;
+    color: var(--xmas-red);
+}
+
+.theme-christmas #navbarsMenu .nav-link.active::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    width: 96px;
+    height: 14px;
+    transform: translateX(-50%);
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 14'%3E%3Cpath d='M4 7h30M62 7h30' stroke='%23c9a65d' stroke-width='1' stroke-linecap='round'/%3E%3Ccircle cx='4' cy='7' r='1.2' fill='%23c9a65d'/%3E%3Ccircle cx='92' cy='7' r='1.2' fill='%23c9a65d'/%3E%3Cpath d='M47 8c-3-5-8-6-11-4 2 1 1 3 0 4 2 0 3 2 2 3 2-1 4 0 4 2 1-2 3-2 5-1z' fill='%231e4636'/%3E%3Cpath d='M49 8c3-5 8-6 11-4-2 1-1 3 0 4-2 0-3 2-2 3-2-1-4 0-4 2-1-2-3-2-5-1z' fill='%232b5e48'/%3E%3Ccircle cx='46.5' cy='9' r='2.4' fill='%239c1f33'/%3E%3Ccircle cx='50.5' cy='9.4' r='2.2' fill='%23b42a40'/%3E%3Ccircle cx='48.5' cy='6.4' r='2.1' fill='%23c23347'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.theme-christmas #navbarsMenu .nav-link:not(.active):hover {
+    color: var(--xmas-red);
+}
+
+/* --- Mobile / tablet off-canvas menu ----------------------------------- */
+@media (max-width: 1399.98px) {
+    .theme-christmas #navbarsMenu.offcanvas {
+        background-color: var(--xmas-cream);
+        background-image:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23c9a65d' stroke-width='1' stroke-linecap='round' opacity='0.28'%3E%3Cg transform='translate(30 30)'%3E%3Cpath d='M0-9V9M-7.8-4.5L7.8 4.5M-7.8 4.5L7.8-4.5'/%3E%3C/g%3E%3Cg transform='translate(90 85) scale(.6)'%3E%3Cpath d='M0-9V9M-7.8-4.5L7.8 4.5M-7.8 4.5L7.8-4.5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
+            linear-gradient(180deg, #ffffff 0%, var(--xmas-cream) 55%, #f4ecdc 100%);
+        background-size: 120px 120px, 100% 100%;
+        border-left: 1px solid rgba(201, 166, 93, 0.45);
+        box-shadow: -12px 0 40px rgba(21, 52, 42, 0.18);
+    }
+
+    .theme-christmas #navbarsMenu .offcanvas-header {
+        position: relative;
+        padding-bottom: 1.25rem;
+    }
+
+    /* same red / gold / green ribbon as the header */
+    .theme-christmas #navbarsMenu .offcanvas-header::after {
+        content: "";
+        position: absolute;
+        left: 1.5rem;
+        right: 1.5rem;
+        bottom: 0;
+        height: 3px;
+        border-radius: 3px;
+        background: linear-gradient(90deg,
+            var(--xmas-red) 0%, var(--xmas-red) 30%,
+            var(--xmas-gold) 30%, var(--xmas-gold) 35%,
+            var(--xmas-green) 35%, var(--xmas-green) 65%,
+            var(--xmas-gold) 65%, var(--xmas-gold) 70%,
+            var(--xmas-red) 70%, var(--xmas-red) 100%);
+    }
+
+    .theme-christmas #navbarsMenu .offcanvas-header .toggler-icon {
+        background-color: var(--xmas-red);
+    }
+
+    .theme-christmas #navbarsMenu .offcanvas-body {
+        display: flex;
+        flex-direction: column;
+        padding-top: 2rem;
+    }
+
+    .theme-christmas #navbarsMenu .navbar-nav {
+        width: 100%;
+        gap: 0.6rem;
+    }
+
+    .theme-christmas #navbarsMenu .nav-link {
+        padding-top: 0.55rem;
+        padding-bottom: 0.75rem;
+    }
+
+    /* seasonal sign-off at the bottom of the menu */
+    .theme-christmas #navbarsMenu .offcanvas-body::after {
+        content: "Season's Greetings";
+        display: block;
+        margin-top: auto;
+        padding: 3.5rem 0 1.5rem;
+        text-align: center;
+        font-family: 'Caramello', cursive;
+        font-size: 2.1rem;
+        line-height: 1;
+        color: var(--xmas-red);
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M48 52c-6-10-18-14-30-10 3 3 2 7-1 9 4 1 6 5 4 8 4-1 8 1 9 5 2-3 7-4 10-1 0-5 4-8 8-11z' fill='%231e4636'/%3E%3Cpath d='M52 50c4-11 15-17 27-15-2 3 0 7 3 8-4 2-5 6-3 9-4 0-7 3-8 7-2-3-7-3-10 0-1-5-5-7-9-9z' fill='%232b5e48'/%3E%3Ccircle cx='47' cy='58' r='6' fill='%239c1f33'/%3E%3Ccircle cx='56' cy='60' r='5.5' fill='%23b42a40'/%3E%3Ccircle cx='51' cy='51' r='5' fill='%23c23347'/%3E%3C/svg%3E") center top / 56px 56px no-repeat;
+    }
+}

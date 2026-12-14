@@ -93,7 +93,7 @@ const DetailGalleryPage = (props : any) => {
                                 <ImageIcon 
                                     sx={{ 
                                         fontSize: 80, 
-                                        color: '#7fa681',
+                                        color: 'var(--brand, #7fa681)',
                                         marginBottom: '20px'
                                     }} 
                                 />

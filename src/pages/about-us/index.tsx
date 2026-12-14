@@ -121,8 +121,8 @@ const AboutUsPage = (props : any) => {
                 <AnimatedSection>
                     <section className="section-page-wrap" style={{ paddingTop: '100px', paddingBottom: '100px' }}>
                         <div className="container-lg">
-                            <div className="row justify-content-center align-items-center gy-5 gx-3 g-lg-5">
-                                <div className="col-sm-9 col-md-8 col-lg-6">
+                            <div className="row justify-content-center align-items-start gy-5 gx-3 g-lg-5">
+                                <div className="col-sm-9 col-md-8 col-lg-6 about-media-col">
                                     <motion.div
                                         initial={{ opacity: 0, x: -50 }}
                                         animate={{ opacity: 1, x: 0 }}
@@ -163,7 +163,7 @@ const AboutUsPage = (props : any) => {
                                             className="title text-uppercase"
                                             style={{
                                                 fontFamily: "'Mollie Glaston', sans-serif",
-                                                fontSize: 'clamp(2rem, 4.5vw, 3.5rem)',
+                                                fontSize: 'clamp(1.75rem, 3vw, 2.6rem)',
                                                 fontWeight: 400,
                                                 color: '#1a1a1a',
                                                 marginBottom: '20px',
@@ -180,9 +180,9 @@ const AboutUsPage = (props : any) => {
                                             className="sub-title fs-80"
                                             style={{
                                                 marginBottom: '20px',
-                                                color: '#7fa681',
+                                                color: 'var(--brand, #7fa681)',
                                                 fontFamily: "'Caramello', sans-serif",
-                                                fontSize: 'clamp(2.5rem, 5vw, 4rem)',
+                                                fontSize: 'clamp(2rem, 3.4vw, 2.9rem)',
                                                 fontWeight: 400,
                                                 lineHeight: 1.1
                                             }}
@@ -323,7 +323,7 @@ const AboutUsPage = (props : any) => {
                                                 className="sub-title fs-80"
                                                 style={{
                                                     marginBottom: '20px',
-                                                    color: '#7fa681',
+                                                    color: 'var(--brand, #7fa681)',
                                                     fontFamily: "'Caramello', sans-serif",
                                                     fontSize: 'clamp(3rem, 7vw, 5.5rem)',
                                                     fontWeight: 400,
@@ -387,10 +387,10 @@ const AboutUsPage = (props : any) => {
                                                 <Link target="_blank" href={process.env.NEXT_PUBLIC_BOOKING_URL as string}>
                                                     <motion.button
                                                         className="button button-lg"
-                                                        whileHover={{ scale: 1.05, boxShadow: '0 8px 25px rgba(127, 166, 129, 0.4)' }}
+                                                        whileHover={{ scale: 1.05, boxShadow: '0 8px 25px rgba(var(--brand-rgb, 127, 166, 129), 0.4)' }}
                                                         whileTap={{ scale: 0.95 }}
                                                         style={{
-                                                            backgroundColor: '#7fa681',
+                                                            backgroundColor: 'var(--brand, #7fa681)',
                                                             color: '#fff',
                                                             border: 'none',
                                                             padding: '15px 35px',
@@ -412,7 +412,7 @@ const AboutUsPage = (props : any) => {
                                                 <Link href={process.env.NEXT_PUBLIC_GIFTCARDS_ROUTER as string}>
                                                     <motion.button
                                                         className="button button-lg"
-                                                        whileHover={{ scale: 1.05, boxShadow: '0 8px 25px rgba(127, 166, 129, 0.4)' }}
+                                                        whileHover={{ scale: 1.05, boxShadow: '0 8px 25px rgba(var(--brand-rgb, 127, 166, 129), 0.4)' }}
                                                         whileTap={{ scale: 0.95 }}
                                                         style={{
                                                             backgroundColor: 'rgba(255, 255, 255, 0.2)',

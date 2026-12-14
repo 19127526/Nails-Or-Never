@@ -13,6 +13,8 @@ import "antd/dist/reset.css";
 import "@/public/css/index.min.css"
 // Import responsive CSS directly to ensure it loads correctly in production
 import "@/public/css/style-responsive.css"
+// Seasonal theme (only active when ACTIVE_SEASON in constants/season.ts matches)
+import "@/public/css/seasonal/christmas.css"
 import { PersistGate } from 'redux-persist/integration/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {persistor} from "@/app/store";

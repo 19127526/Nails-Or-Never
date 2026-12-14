@@ -104,7 +104,7 @@ const CardServiceComponent = (props : any) => {
                                         whileInView={{ opacity: 1, x: 0 }}
                                         viewport={{ once: true }}
                                         transition={{ duration: 0.5, delay: 0.5 + idx * 0.08, ease: "easeOut" }}
-                                        whileHover={{ x: 5, backgroundColor: 'rgba(127, 166, 129, 0.05)' }}
+                                        whileHover={{ x: 5, backgroundColor: 'rgba(var(--brand-rgb, 127, 166, 129), 0.05)' }}
                                         style={{
                                             padding: 'clamp(15px, 2vw, 20px)',
                                             marginBottom: 'clamp(10px, 1.5vw, 15px)',
@@ -152,7 +152,7 @@ const CardServiceComponent = (props : any) => {
                                                         fontFamily: "'Jost', sans-serif",
                                                         fontSize: 'clamp(1.1rem, 1.5vw, 1.3rem)',
                                                         fontWeight: 600,
-                                                        color: '#7fa681',
+                                                        color: 'var(--brand, #7fa681)',
                                                         whiteSpace: 'nowrap'
                                                     }}
                                                 >

@@ -12,13 +12,14 @@ const ScrollToTop: React.FC = () => {
         <motion.button
           id="btnScrollTop"
           title="Go to top"
+          className="scroll-top-btn"
           onClick={scrollToTop}
           initial={{ opacity: 0, scale: 0.8, y: 30 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.8, y: 30 }}
           whileHover={{
             scale: 1.05,
-            boxShadow: '0 4px 12px rgba(127, 166, 129, 0.4)',
+            boxShadow: '0 4px 12px rgba(var(--brand-rgb, 127, 166, 129), 0.4)',
           }}
           whileTap={{ scale: 0.95 }}
           transition={{
@@ -28,25 +29,27 @@ const ScrollToTop: React.FC = () => {
           }}
           style={{
             position: 'fixed',
+            // Centred on the same vertical axis as the floating call button
+            // (.phone-group: 100px box at right -5px => centre 45px from edge).
             bottom: '20px',
-            right: '20px',
+            right: '21px',
             zIndex: 1000,
             cursor: 'pointer',
-            border: 'none',
-            background: '#7fa681',
-            borderRadius: '25px',
-            padding: '14px 16px',
+            width: '48px',
+            height: '48px',
+            padding: 0,
+            border: '1.5px solid var(--brand, #7fa681)',
+            background: '#ffffff',
+            borderRadius: '50%',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.15)',
-            minWidth: '50px',
-            minHeight: '50px',
+            boxShadow: '0 4px 14px rgba(0, 0, 0, 0.12)',
           }}
         >
             <KeyboardArrowUpIcon
               className="fas fa-chevron-up"
-              sx={{ fontSize: 28, color: '#fff' }}
+              sx={{ fontSize: 26, color: 'var(--brand, #7fa681)' }}
             />
         </motion.button>
       )}

@@ -73,11 +73,12 @@ function Item(props : any) {
                                     }}
                                 >
                                     <motion.span
+                                        className="banner-eyebrow"
                                         style={{
                                             fontFamily: "'Jost', sans-serif",
                                             fontSize: 'clamp(0.9rem, 1.5vw, 1.1rem)',
                                             fontWeight: 500,
-                                            color: '#7fa681',
+                                            color: 'var(--brand, #7fa681)',
                                             letterSpacing: '2px',
                                             textTransform: 'uppercase'
                                         }}
@@ -301,7 +302,7 @@ const HomePage = (props : any) => {
                                 whileHover={{ scale: 1.1 }}
                                 whileTap={{ scale: 0.9 }}
                             >
-                                <ArrowCircleRightIcon sx={{ fontSize: 'clamp(32px, 4vw, 48px)', color: '#7fa681' }} />
+                                <ArrowCircleRightIcon sx={{ fontSize: 'clamp(32px, 4vw, 48px)', color: 'var(--brand, #7fa681)' }} />
                             </motion.div>
                         }
                         PrevIcon={
@@ -309,7 +310,7 @@ const HomePage = (props : any) => {
                                 whileHover={{ scale: 1.1 }}
                                 whileTap={{ scale: 0.9 }}
                             >
-                                <ArrowCircleLeftIcon sx={{ fontSize: 'clamp(32px, 4vw, 48px)', color: '#7fa681' }} />
+                                <ArrowCircleLeftIcon sx={{ fontSize: 'clamp(32px, 4vw, 48px)', color: 'var(--brand, #7fa681)' }} />
                             </motion.div>
                         }
                         interval={4000}
@@ -331,14 +332,14 @@ const HomePage = (props : any) => {
                         }}
                         indicatorIconButtonProps={{
                             style: {
-                                color: '#7fa681',
+                                color: 'var(--brand, #7fa681)',
                                 padding: '8px',
                                 transition: 'all 0.3s ease'
                             }
                         }}
                         activeIndicatorIconButtonProps={{
                             style: {
-                                color: '#4a7c59'
+                                color: 'var(--brand-dark, #4a7c59)'
                             }
                         }}
                     >
@@ -395,7 +396,7 @@ const HomePage = (props : any) => {
                                             className="sub-title fs-80"
                                             style={{
                                                 marginBottom: '15px',
-                                                color: '#7fa681',
+                                                color: 'var(--brand, #7fa681)',
                                                 fontFamily: "'Caramello', sans-serif",
                                                 fontSize: 'clamp(3rem, 7vw, 5.5rem)',
                                                 fontWeight: 400,
@@ -473,7 +474,7 @@ const HomePage = (props : any) => {
                                                     whileTap={{ scale: 0.95 }}
                                                     style={{
                                                         marginTop: 'clamp(20px, 3vw, 40px)',
-                                                        backgroundColor: '#7fa681',
+                                                        backgroundColor: 'var(--brand, #7fa681)',
                                                         color: '#1a1a1a',
                                                         border: 'none',
                                                         padding: 'clamp(12px, 2vw, 16px) clamp(30px, 4vw, 40px)',
@@ -535,7 +536,7 @@ const HomePage = (props : any) => {
                                         fontFamily: "'Caramello', sans-serif",
                                         fontSize: 'clamp(2.5rem, 6vw, 4.5rem)',
                                         fontWeight: 400,
-                                        color: '#7fa681',
+                                        color: 'var(--brand, #7fa681)',
                                         lineHeight: 1.1
                                     }}
                                 >
@@ -666,7 +667,7 @@ const HomePage = (props : any) => {
                                         fontFamily: "'Caramello', sans-serif",
                                         fontSize: 'clamp(2.5rem, 6vw, 4.5rem)',
                                         fontWeight: 400,
-                                        color: '#7fa681',
+                                        color: 'var(--brand, #7fa681)',
                                         lineHeight: 1.1
                                     }}
                                 >
@@ -779,7 +780,7 @@ const HomePage = (props : any) => {
                                         <CollectionsIcon
                                             sx={{
                                                 fontSize: 80,
-                                                color: '#7fa681',
+                                                color: 'var(--brand, #7fa681)',
                                                 marginBottom: '20px'
                                             }}
                                         />
@@ -858,7 +859,7 @@ const HomePage = (props : any) => {
                                         fontFamily: "'Caramello', sans-serif",
                                         fontSize: 'clamp(2.5rem, 6vw, 4.5rem)',
                                         fontWeight: 400,
-                                        color: '#7fa681',
+                                        color: 'var(--brand, #7fa681)',
                                         lineHeight: 1.1
                                     }}
                                 >
@@ -915,7 +916,7 @@ const HomePage = (props : any) => {
                                                         borderRadius: '12px',
                                                         padding: '25px 30px',
                                                         boxShadow: '0 2px 10px rgba(0, 0, 0, 0.08)',
-                                                        border: '1px solid rgba(127, 166, 129, 0.1)'
+                                                        border: '1px solid rgba(var(--brand-rgb, 127, 166, 129), 0.1)'
                                                     }}
                                                 >
                                                     <h4

@@ -102,7 +102,7 @@ const GiftCardPage = (props : any) => {
                                     transition={{ duration: 0.6, delay: 0.3 }}
                                     style={{ 
                                         marginBottom: '10px', 
-                                        color: '#7fa681',
+                                        color: 'var(--brand, #7fa681)',
                                         lineHeight: 1,
                                         textAlign: 'left',
                                         fontFamily: "'Caramello', sans-serif",
@@ -240,7 +240,7 @@ const GiftCardPage = (props : any) => {
                                             style={{
                                                 width: '100px',
                                                 height: '4px',
-                                                backgroundColor: '#7fa681',
+                                                backgroundColor: 'var(--brand, #7fa681)',
                                                 margin: '0 auto',
                                                 borderRadius: '2px'
                                             }}
@@ -285,14 +285,14 @@ const GiftCardPage = (props : any) => {
                                                         minWidth: '40px',
                                                         height: '40px',
                                                         '&.Mui-selected': {
-                                                            backgroundColor: '#7fa681',
+                                                            backgroundColor: 'var(--brand, #7fa681)',
                                                             color: '#fff',
                                                             '&:hover': {
                                                                 backgroundColor: '#6a8a6c'
                                                             }
                                                         },
                                                         '&:hover': {
-                                                            backgroundColor: 'rgba(127, 166, 129, 0.1)'
+                                                            backgroundColor: 'rgba(var(--brand-rgb, 127, 166, 129), 0.1)'
                                                         }
                                                     }
                                                 }}
@@ -325,7 +325,7 @@ const GiftCardPage = (props : any) => {
                                 <CardGiftcardIcon
                                     sx={{
                                         fontSize: 100,
-                                        color: '#7fa681',
+                                        color: 'var(--brand, #7fa681)',
                                         marginBottom: '30px'
                                     }}
                                 />

@@ -1,0 +1,12 @@
+# robots.txt for Nails Or Never
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /check-out
+Disallow: /success/
+
+# Sitemap
+Sitemap: https://nailsornever.com/sitemap.xml
+
+# Crawl-delay
+Crawl-delay: 1

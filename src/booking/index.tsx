@@ -593,7 +593,7 @@ const BookingPage = (props : any) => {
                                                                 >
                                                                     {(item, number) => (
                                                                         <ListAntd.Item
-                                                                            style={{background: selectedBooking?.employee?.id == item?.id ? "#7fa681" : "none"}}
+                                                                            style={{background: selectedBooking?.employee?.id == item?.id ? "var(--brand, #7fa681)" : "none"}}
                                                                             key={item?.id} actions={[<button
                                                                             className="button icon-button"
                                                                             onClick={() => handleSelectEmploy(item)}>

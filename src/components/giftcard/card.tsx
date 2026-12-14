@@ -39,7 +39,7 @@ const CardGiftComponent = (props : any) => {
                     flexDirection: 'column',
                     transition: 'all 0.3s ease',
                     '&:hover': {
-                        boxShadow: '0 8px 24px rgba(127, 166, 129, 0.2)',
+                        boxShadow: '0 8px 24px rgba(var(--brand-rgb, 127, 166, 129), 0.2)',
                         transform: 'translateY(-5px)'
                     }
                 }}
@@ -109,7 +109,7 @@ const CardGiftComponent = (props : any) => {
                                 whileTap={{ scale: 0.9 }}
                                 style={{ cursor: 'pointer' }}
                             >
-                                <RemoveIcon sx={{ fontSize: 18, color: '#7fa681' }} />
+                                <RemoveIcon sx={{ fontSize: 18, color: 'var(--brand, #7fa681)' }} />
                             </motion.button>
                             <motion.label
                                 key={count}
@@ -125,7 +125,7 @@ const CardGiftComponent = (props : any) => {
                                 whileTap={{ scale: 0.9 }}
                                 style={{ cursor: 'pointer' }}
                             >
-                                <AddIcon sx={{ fontSize: 18, color: '#7fa681' }} />
+                                <AddIcon sx={{ fontSize: 18, color: 'var(--brand, #7fa681)' }} />
                             </motion.button>
                         </div>
                     </motion.div>
@@ -133,7 +133,7 @@ const CardGiftComponent = (props : any) => {
                     <motion.button 
                         className="button icon-button" 
                         onClick={() => handleAddGiftIntoCart()}
-                        whileHover={{ scale: 1.05, backgroundColor: '#7fa681' }}
+                        whileHover={{ scale: 1.05, backgroundColor: 'var(--brand, #7fa681)' }}
                         whileTap={{ scale: 0.95 }}
                         style={{
                             transition: 'all 0.3s ease'

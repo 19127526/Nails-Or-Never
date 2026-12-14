@@ -98,7 +98,7 @@ const GalleryPage = (props : any) => {
                                     fontFamily: "'Jost', sans-serif",
                                     fontSize: 'clamp(1.3rem, 2vw, 1.6rem)',
                                     fontWeight: 500,
-                                    color: '#7fa681',
+                                    color: 'var(--brand, #7fa681)',
                                     marginBottom: '15px',
                                     lineHeight: 1.4,
                                     textAlign: 'center'
@@ -168,7 +168,7 @@ const GalleryPage = (props : any) => {
                                 <CollectionsIcon 
                                     sx={{ 
                                         fontSize: 80, 
-                                        color: '#7fa681',
+                                        color: 'var(--brand, #7fa681)',
                                         marginBottom: '20px'
                                     }} 
                                 />
