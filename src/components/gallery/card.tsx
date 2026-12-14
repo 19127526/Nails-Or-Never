@@ -1,4 +1,5 @@
-import {Card, CardActionArea, CardActions, CardContent, CardMedia, Typography} from "@mui/material";
+import {Card, CardActionArea, CardActions, CardContent} from "@mui/material";
+import SkeletonImage from "@/components/skeleton-image";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import CollectionsIcon from '@mui/icons-material/Collections';
 import React from "react";
@@ -15,20 +16,17 @@ const CardGalleryComponent = (props : any) => {
             <div className="col-xs-12 col-sm-6 col-md-4 col-item mt-2" style={{}} key={galleryDetail?.id}>
                 <Card >
                     <CardActionArea className="card-gallery">
-                        <CardMedia
-                            component="img"
-                            height ={200}
-                            style={{
-                                backgroundPosition: "center",
-                                backgroundSize : "cover",
-                                backgroundRepeat : "no-repeat",
-                                objectFit: "cover"
-                            }}
-                            image={galleryDetail?.image}
-                            alt={`${galleryDetail?.theme} nail art design in Malta, NY - ${process.env.NEXT_PUBLIC_NAME_PRODUCT} nail salon gallery`}
-                            loading="lazy"
-                            decoding="async"
-                        />
+                        <div style={{position: 'relative', height: 200}}>
+                            <SkeletonImage
+                                src={galleryDetail?.image}
+                                alt={`${galleryDetail?.theme} nail art design in Malta, NY - ${process.env.NEXT_PUBLIC_NAME_PRODUCT} nail salon gallery`}
+                                fill
+                                unoptimized
+                                loading="lazy"
+                                sizes="(max-width: 768px) 100vw, 33vw"
+                                style={{objectFit: 'cover', objectPosition: 'center'}}
+                            />
+                        </div>
                         <CardContent className="service-list">
                             <h2 className="service-list-name">{galleryDetail?.theme}</h2>
                             <div className="service-item-name">

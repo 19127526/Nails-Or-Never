@@ -1,5 +1,5 @@
 import {useEffect, useState} from "react";
-import Image from "next/image";
+import SkeletonImage from "@/components/skeleton-image";
 import {getSubServicePagination} from "@/api-client/service/Services.api";
 import useSWR from "swr";
 import {useDispatch} from "react-redux";
@@ -39,7 +39,7 @@ const CardServiceComponent = (props : any) => {
                             style={{ transition: 'transform 0.3s ease' }}
                         >
                             <div className="service-list-thumb" style={{ position: 'relative', borderRadius: '15px', overflow: 'hidden' }}>
-                                <Image
+                                <SkeletonImage
                                     src={parentService?.image}
                                     alt={`${parentService?.name} nail service in Malta, NY - ${mainName} professional nail salon`}
                                     fill

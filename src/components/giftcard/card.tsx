@@ -1,4 +1,5 @@
-import {Card, CardActionArea, CardActions, CardContent, CardMedia} from "@mui/material";
+import {Card, CardActionArea, CardActions, CardContent} from "@mui/material";
+import SkeletonImage from "@/components/skeleton-image";
 import React, {useState} from "react";
 import { motion } from "framer-motion";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
@@ -53,21 +54,17 @@ const CardGiftComponent = (props : any) => {
                         transition={{ duration: 0.3 }}
                         style={{ overflow: 'hidden' }}
                     >
-                        <CardMedia
-                            component="img"
-                            height={300}
-                            sx={{
-                                backgroundPosition: "center",
-                                backgroundSize: "cover",
-                                backgroundRepeat: "no-repeat",
-                                objectFit: "cover",
-                                transition: 'transform 0.3s ease'
-                            }}
-                            image={detail?.image}
-                            alt={`${process.env.NEXT_PUBLIC_NAME_PRODUCT} - ${detail?.theme} gift card`}
-                            loading="lazy"
-                            decoding="async"
-                        />
+                        <div style={{position: 'relative', height: 300}}>
+                            <SkeletonImage
+                                src={detail?.image}
+                                alt={`${process.env.NEXT_PUBLIC_NAME_PRODUCT} - ${detail?.theme} gift card`}
+                                fill
+                                unoptimized
+                                loading="lazy"
+                                sizes="(max-width: 768px) 100vw, 33vw"
+                                style={{objectFit: 'cover', objectPosition: 'center', transition: 'transform 0.3s ease'}}
+                            />
+                        </div>
                     </motion.div>
                     <CardContent className="service-list">
                         <motion.h2 

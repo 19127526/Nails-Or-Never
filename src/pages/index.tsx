@@ -3,7 +3,7 @@ import {getDetailAboutUs} from "@/api-client/about-us/AboutUs.api";
 import {getSubServicePagination} from "@/api-client/service/Services.api";
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import SkeletonImage from "@/components/skeleton-image";
 import Carousel from 'react-material-ui-carousel'
 import {Paper} from '@mui/material'
 import ArrowCircleLeftIcon from '@mui/icons-material/ArrowCircleLeft';
@@ -156,7 +156,7 @@ function Item(props : any) {
                                     <div className="banner-img-wrap">
                                         <div className="banner-img-border">
                                             <div className="banner-img">
-                                                <Image
+                                                <SkeletonImage
                                                     src={item.image}
                                                     alt={`${item?.name} nail service in Malta, NY - ${mainName} professional nail salon`}
                                                     fill
@@ -365,7 +365,7 @@ const HomePage = (props : any) => {
                                             boxShadow: '0 10px 40px rgba(0, 0, 0, 0.1)'
                                         }}
                                     >
-                                        <Image
+                                        <SkeletonImage
                                             className="img-fluid"
                                             src="https://nails.shoedog.vn/public/images/model-1.png"
                                             alt={`Professional nail salon team at ${mainName} in Malta, NY 12118 - Expert nail technicians`}
@@ -581,7 +581,7 @@ const HomePage = (props : any) => {
                                                 >
                                                     <div className="service-img-wrap">
                                                         <div className="service-img">
-                                                            <Image
+                                                            <SkeletonImage
                                                                 src={index?.image}
                                                                 alt={`${index?.name} nail service in Malta, NY - ${mainName} professional nail salon`}
                                                                 fill
@@ -718,7 +718,7 @@ const HomePage = (props : any) => {
                                                     >
                                                         <div className="service-img-wrap">
                                                             <div className="service-img">
-                                                                <Image
+                                                                <SkeletonImage
                                                                     src={index?.image}
                                                                     alt={`${index?.theme} nail art design in Malta, NY - ${mainName} nail salon gallery`}
                                                                     fill

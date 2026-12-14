@@ -56,7 +56,7 @@ const SuccessBookPage = (props : any) => {
                     <div className="row justify-content-center align-items-center gy-5 gx-3 g-lg-5">
                         <div className="col-sm-9 col-md-8 col-lg-6">
                             <img className="img-fluid"
-                                 src="https://w20.wocmarketing.com/wp-content/themes/woctheme/assets/images/model-4.png"
+                                 src="/images/about/model-4.png"
                                  loading="lazy"  alt={`${mainName}`}/>
                         </div>
                         <div className="col-lg-6">

@@ -1,6 +1,6 @@
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import React from "react";
-import Image from "next/image";
+import SkeletonImage from "@/components/skeleton-image";
 import CenterFocusWeakIcon from '@mui/icons-material/CenterFocusWeak';
 import {mainName} from "@/constants/label";
 
@@ -13,7 +13,7 @@ const CardGalleryDetailComponent = (props : any) => {
                 <div className="gallery-item">
                     <div className="ratio ratio-1x1">
                         <div className="ratio-body" style={{ position: 'relative' }}>
-                            <Image
+                            <SkeletonImage
                                 src={detailGallery?.image}
                                 alt={`Professional nail art design at ${mainName} nail salon in Malta, NY`}
                                 fill

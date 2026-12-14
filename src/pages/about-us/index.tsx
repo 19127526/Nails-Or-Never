@@ -1,7 +1,7 @@
 import MainLayout from "@/components/layout/main";
 import Head from "next/head";
 import React, { useState, useEffect } from "react";
-import Image from "next/image";
+import SkeletonImage from "@/components/skeleton-image";
 import {useDispatch} from "react-redux";
 import {getDetailAboutUs} from "@/api-client/about-us/AboutUs.api";
 import Link from "next/link";
@@ -134,12 +134,12 @@ const AboutUsPage = (props : any) => {
                                             boxShadow: '0 10px 40px rgba(0, 0, 0, 0.1)'
                                         }}
                                     >
-                                        <Image
+                                        <SkeletonImage
                                             className="img-fluid"
-                                            src="https://houseofpolishnailsandspa.com/wp-content/themes/woctheme/assets/images/model-4.png"
+                                            src="/images/about/model-4.png"
                                             alt={`Professional nail salon team at ${mainName} in Malta, NY 12118 - Expert nail technicians and staff`}
-                                            width={600}
-                                            height={800}
+                                            width={865}
+                                            height={865}
                                             quality={90}
                                             loading="lazy"
                                             style={{
