@@ -89,14 +89,14 @@ const HeaderComponent = () => {
             style={{ 
                 backgroundColor: headerBackground,
             }}
-            initial={{ y: -100, opacity: 0 }}
+            initial={false}
             animate={{ y: 0, opacity: 1 }}
             transition={{ type: 'spring', stiffness: 100, damping: 20 }}
         >
             <div className="header-main">
                 <div className="container-lg">
                     <nav className="navbar navbar-expand-xxl" aria-label="Eighth navbar example">
-                        <a className="navbar-brand">
+                        <div className="navbar-brand">
                             <Link 
                                 href={process.env.NEXT_PUBLIC_HOME_ROUTER as string} 
                                 replace
@@ -125,7 +125,7 @@ const HeaderComponent = () => {
                                     />
                                 </motion.div>
                             </Link>
-                        </a>
+                        </div>
                         <button className="navbar-toggler collapsed pe-0" type="button" data-bs-toggle="offcanvas"
                                 data-bs-target="#navbarsMenu" aria-controls="navbarsMenu" aria-expanded="false"
                                 aria-label="Toggle navigation">

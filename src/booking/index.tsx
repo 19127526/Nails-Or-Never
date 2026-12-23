@@ -53,7 +53,7 @@ import {isEmpty} from "@/utils/format-price";
 import image from "../public/images/Untitled.jpeg"
 interface stepInterFace {
     label: string,
-    icon: JSX.Element,
+    icon: React.JSX.Element,
 }
 
 const {TextArea} = Input;

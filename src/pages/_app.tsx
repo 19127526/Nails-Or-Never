@@ -5,8 +5,8 @@ import EmptyLayout from "@/components/layout/empty";
 import {AppPropsWithLayout} from "@/model/common";
 import {createEmotionCache} from "@/utils/create-emotion-cache";
 import Head from "next/head";
-import React, {Suspense} from "react";
-import LoadingComponent from "@/components/loading";
+import React from "react";
+
 import NextTopLoader from 'nextjs-toploader';
 import Script from "next/script";
 import "antd/dist/reset.css";
@@ -20,7 +20,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {persistor} from "@/app/store";
 import {store} from "@/app/store";
 import { useActiveNavLink } from '@/hooks/useActiveNavLink';
-import InitialLoading from '@/components/initial-loading';
+
 import PageLoading from '@/components/page-loading';
 import { useRouter } from 'next/router';
 import { useState, useEffect } from 'react';
@@ -33,6 +33,12 @@ function AppContent({Component, pageProps, emotionCache = clientSideEmotionCache
     const [isPageLoading, setIsPageLoading] = useState(false);
     const Layout = Component.Layout ?? EmptyLayout
     useActiveNavLink();
+    useEffect(() => {
+        if (!persistor.getState().bootstrapped) persistor.persist();
+    }, []);
+    // Only cart operations need to wait for persisted state.
+    const page = <Component {...pageProps} />;
+    const needsCart = ['/gift-card', '/check-out'].includes(router.pathname);
 
     useEffect(() => {
         const handleStart = () => {
@@ -58,7 +64,7 @@ function AppContent({Component, pageProps, emotionCache = clientSideEmotionCache
 
     return (
         <>
-            <InitialLoading />
+
             <Head>
                 <meta name="viewport" content="initial-scale=1, width=device-width"/>
                 <meta name="generator" content="Nails Or Never"/>
@@ -99,13 +105,6 @@ function AppContent({Component, pageProps, emotionCache = clientSideEmotionCache
                 <Script src="https://www.google-analytics.com/analytics.js" strategy="lazyOnload" />
             </Head>
             {/* Load external libraries that are still needed - optimized for performance */}
-            <Script 
-                src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js" 
-                type="text/javascript" 
-                id="jquery-3.6.0-js" 
-                strategy="lazyOnload"
-                defer
-            />
             <Script 
                 type="text/javascript" 
                 src="/external/bootstrap.bundle.min.js" 
@@ -149,19 +148,19 @@ function AppContent({Component, pageProps, emotionCache = clientSideEmotionCache
                 defer
             />
             <Provider store={store}>
-                <PersistGate loading={<LoadingComponent />} persistor={persistor}>
-                    <Suspense fallback={<LoadingComponent />}>
-                        <QueryClientProvider client={queryClient}>
-                            <SWRConfig value={{fetcher: (url) => axiosClient.get(url), shouldRetryOnError: false}}>
-                                <Layout>
-                                    <NextTopLoader showSpinner={false} />
-                                <PageLoading isLoading={isPageLoading} />
-                                    <Component {...pageProps} />
-                                </Layout>
-                            </SWRConfig>
-                        </QueryClientProvider>
-                    </Suspense>
-                </PersistGate>
+                <QueryClientProvider client={queryClient}>
+                    <SWRConfig value={{fetcher: (url) => axiosClient.get(url), shouldRetryOnError: false}}>
+                        <Layout>
+                            <NextTopLoader showSpinner={false} />
+                            <PageLoading isLoading={isPageLoading} />
+                            {needsCart ? (
+                                <PersistGate loading={<p role="status">Loading cart…</p>} persistor={persistor}>
+                                    {page}
+                                </PersistGate>
+                            ) : page}
+                        </Layout>
+                    </SWRConfig>
+                </QueryClientProvider>
             </Provider>
         </>
     )

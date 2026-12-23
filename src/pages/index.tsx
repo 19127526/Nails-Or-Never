@@ -4,10 +4,8 @@ import {getSubServicePagination} from "@/api-client/service/Services.api";
 import React from "react";
 import Link from "next/link";
 import SkeletonImage from "@/components/skeleton-image";
-import Carousel from 'react-material-ui-carousel'
+import { Carousel } from 'antd'
 import {Paper} from '@mui/material'
-import ArrowCircleLeftIcon from '@mui/icons-material/ArrowCircleLeft';
-import ArrowCircleRightIcon from '@mui/icons-material/ArrowCircleRight';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import {getGalleryPagination} from "@/api-client/gallery/Gallery.api";
 import Head from "next/head";
@@ -60,12 +58,12 @@ function Item(props : any) {
                     <div className="row justify-content-center align-items-center gx-3 gx-md-4 gx-lg-5">
                         <div className="col-lg-6 order-2 order-lg-1 text-center text-lg-start">
                             <motion.div
-                                initial={{ opacity: 0, x: -50 }}
+                                initial={false}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ duration: 0.8, ease: "easeOut" }}
                             >
                                 <motion.div
-                                    initial={{ opacity: 0, y: 10 }}
+                                    initial={false}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ duration: 0.6, delay: 0.1 }}
                                     style={{
@@ -88,7 +86,7 @@ function Item(props : any) {
                                 </motion.div>
                                 <motion.h1
                                     className="banner-title"
-                                    initial={{ opacity: 0, y: 20 }}
+                                    initial={false}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ duration: 0.6, delay: 0.2 }}
                                     style={{
@@ -104,7 +102,7 @@ function Item(props : any) {
                                     {item?.name} - Professional Nail Services in Malta, NY
                                 </motion.h1>
                                 <motion.p
-                                    initial={{ opacity: 0, y: 20 }}
+                                    initial={false}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ duration: 0.6, delay: 0.3 }}
                                     style={{
@@ -120,7 +118,7 @@ function Item(props : any) {
                                     {serviceDescription}
                                 </motion.p>
                                 <motion.div
-                                    initial={{ opacity: 0, y: 20 }}
+                                    initial={false}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ duration: 0.6, delay: 0.4 }}
                                 >
@@ -144,7 +142,7 @@ function Item(props : any) {
                         </div>
                         <div className="col-12 col-sm-8 col-md-6 col-lg-6 order-1 order-lg-2">
                             <motion.div
-                                initial={{ opacity: 0, x: 50 }}
+                                initial={false}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
                                 whileHover={{ scale: 1.03 }}
@@ -291,61 +289,15 @@ const HomePage = (props : any) => {
                     />
                 </Head>
                 <motion.div
-                    initial={{ opacity: 0 }}
+                    initial={false}
                     animate={{ opacity: 1 }}
                     transition={{ duration: 0.6 }}
                 >
-                    <Carousel
-                        fullHeightHover={false}
-                        NextIcon={
-                            <motion.div
-                                whileHover={{ scale: 1.1 }}
-                                whileTap={{ scale: 0.9 }}
-                            >
-                                <ArrowCircleRightIcon sx={{ fontSize: 'clamp(32px, 4vw, 48px)', color: 'var(--brand, #7fa681)' }} />
-                            </motion.div>
-                        }
-                        PrevIcon={
-                            <motion.div
-                                whileHover={{ scale: 1.1 }}
-                                whileTap={{ scale: 0.9 }}
-                            >
-                                <ArrowCircleLeftIcon sx={{ fontSize: 'clamp(32px, 4vw, 48px)', color: 'var(--brand, #7fa681)' }} />
-                            </motion.div>
-                        }
-                        interval={4000}
-                        animation="slide"
-                        duration={600}
-                        navButtonsAlwaysVisible={true}
-                        navButtonsProps={{
-                            style: {
-                                backgroundColor: 'transparent',
-                                transition: 'all 0.3s ease',
-                                margin: '0 clamp(10px, 2vw, 20px)'
-                            }
-                        }}
-                        indicatorContainerProps={{
-                            style: {
-                                marginTop: 'clamp(20px, 3vw, 40px)',
-                                marginBottom: 'clamp(20px, 3vw, 40px)'
-                            }
-                        }}
-                        indicatorIconButtonProps={{
-                            style: {
-                                color: 'var(--brand, #7fa681)',
-                                padding: '8px',
-                                transition: 'all 0.3s ease'
-                            }
-                        }}
-                        activeIndicatorIconButtonProps={{
-                            style: {
-                                color: 'var(--brand-dark, #4a7c59)'
-                            }
-                        }}
-                    >
-                        {
-                            [...services?.services]?.map((index, i) => <Item key={i} item={index}/>)
-                        }
+                    <Carousel arrows autoplay autoplaySpeed={4000} speed={600}
+                        dots={true}>
+                        {services.services.map((item: any, i: number) => (
+                            <div key={item.id ?? i}><Item item={item}/></div>
+                        ))}
                     </Carousel>
                 </motion.div>
                 <AnimatedSection>
@@ -367,7 +319,7 @@ const HomePage = (props : any) => {
                                     >
                                         <SkeletonImage
                                             className="img-fluid"
-                                            src="https://nails.shoedog.vn/public/images/model-1.png"
+                                            src="/images/about/model-4.png"
                                             alt={`Professional nail salon team at ${mainName} in Malta, NY 12118 - Expert nail technicians`}
                                             width={600}
                                             height={800}
@@ -953,38 +905,26 @@ const HomePage = (props : any) => {
                 </AnimatedSection>
             </>
             :
-            <></>
+            <section role="status" style={{padding: '10rem 1rem', textAlign: 'center'}}>
+                <h1>Nails Or Never</h1>
+                <p>We couldn’t load our services. Please try again or call us.</p>
+                <a href="/">Reload</a> · <a href="tel:+15184001028">518-400-1028</a>
+            </section>
     )
 }
 
-export async function getServerSideProps(context : any) {
-    try {
-        const detailAboutUs = await getDetailAboutUs()
-        const services = await getSubServicePagination( 1,  6);
-
-        const gallery = await getGalleryPagination(  1, 6)
-        const dataGallery = await gallery?.data
-        const dataAboutUs = await detailAboutUs?.data;
-        const dataService = await services?.data
-        return {
-            props: {
-                aboutUs: dataAboutUs?.aboutUs[0],
-                services: dataService,
-                galleryParent: dataGallery,
-            }
-        }
-    } catch (err) {
-        return {
-            props: {
-                aboutUs: null,
-                services: null,
-                galleryParent: null,
-            }
-        }
-    }
+export async function getServerSideProps() {
+    const [about, serviceList, gallery] = await Promise.allSettled([
+        getDetailAboutUs(), getSubServicePagination(1, 6), getGalleryPagination(1, 6)
+    ]);
+    const services = serviceList.status === 'fulfilled' ? serviceList.value.data : null;
+    return {props: {
+        aboutUs: about.status === 'fulfilled' ? about.value.data?.aboutUs?.[0] ?? {} : {},
+        services: Array.isArray(services?.services) && services.services.length ? services : null,
+        galleryParent: gallery.status === 'fulfilled' ? gallery.value.data ?? {} : {},
+    }};
 }
 
 HomePage.Layout = MainLayout
 
 export default HomePage
-

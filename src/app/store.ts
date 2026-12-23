@@ -20,7 +20,7 @@
 // const pReducer = persistReducer(persistConfig, rootReducer);
 // const enhancer = composeEnhancers(applyMiddleware(thunk))
 // export const store = createStore(pReducer, enhancer);
-// export const persistor = persistStore(store);
+// export const persistor = persistStore(store, { manualPersist: true } as Parameters<typeof persistStore>[1]);
 
 
 import { createStore } from 'redux'
@@ -62,6 +62,6 @@ const persistConfig = {
 const persistedReducer = persistReducer(persistConfig, rootReducer)
 
 export const store = createStore(persistedReducer)
-export const persistor = persistStore(store)
+export const persistor = persistStore(store, { manualPersist: true } as Parameters<typeof persistStore>[1])
 
 

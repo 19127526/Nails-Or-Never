@@ -9,6 +9,7 @@ const axiosClient = axios.create({
 
 axiosClient.interceptors.request.use(
     async config => {
+      if (typeof window === "undefined" && config.method === "get" && !config.timeout) config.timeout = 10000;
       config.headers.Authorization =  `JWT ${process.env.NEXT_PUBLIC_KEY_REQUEST}`;
       return config;
     },

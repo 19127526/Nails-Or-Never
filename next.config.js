@@ -38,25 +38,14 @@ const nextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     qualities: [75, 90, 95],
   },
-  // Optimize production builds
-  swcMinify: true,
+
   compress: true,
-  // Optimize font loading
-  optimizeFonts: true,
+
   // Headers for better caching
   async headers() {
     return [
       {
         source: '/:all*(svg|jpg|jpeg|png|webp|avif|ico)',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable',
-          },
-        ],
-      },
-      {
-        source: '/_next/static/:path*',
         headers: [
           {
             key: 'Cache-Control',

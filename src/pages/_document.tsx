@@ -23,6 +23,7 @@ export default class MyDocument extends Document {
                 </Head>
                 <body>
                 <Main />
+                <Script src="/external/jquery-3.6.0.min.js" strategy="beforeInteractive" />
                 <NextScript />
                 </body>
             </Html>
